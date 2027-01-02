@@ -1,4 +1,4 @@
-// fg2rl2.h - Ada (sm_89, n >= 512), GeForce Blackwell (sm_120, at least 256 CTAs), and opt-in Ampere (sm_80 n >= 768, sm_86 n >= 512) L2-tiled 32-wide FP16-accum grid attention.
+// fg2rl2.h - Ada (sm_89, n >= 512), GeForce Blackwell (sm_120, at least 256 CTAs), and Ampere (sm_80 opt-in n >= 768, sm_86 n >= 512) L2-tiled 32-wide FP16-accum grid attention.
 // Separate translation unit (fg2rl2_tu.cu); LF_FG2R_L2_SM12=0, LF_FG2R_L2_SM89=0, LF_FG2R_L2_SM80=0, and LF_FG2R_L2_SM86=0 must all be set to compile it out.
 // Uses standard sm_80+ mma.sync.f16.f16 + cp.async + ldmatrix (no sm_120a PTX required).
 // Not launched on sm_121 (on a GB10 only mode 2 was timed, and it gained nothing).
@@ -51,9 +51,9 @@
 #if LF_FG2R_L2_SM80_MIN_N < 0
 #error "LF_FG2R_L2_SM80_MIN_N must be >= 0"
 #endif
-// Opt-in Ampere sm_86 3-stage 48 KB L2-tiled D=32 grid attention (0=off default, 1=sm_86).
+// Ampere sm_86 3-stage 48 KB L2-tiled D=32 grid attention (1=default on sm_86, 0=off).
 #ifndef LF_FG2R_L2_SM86
-#define LF_FG2R_L2_SM86 0
+#define LF_FG2R_L2_SM86 1
 #endif
 #if LF_FG2R_L2_SM86 != 0 && LF_FG2R_L2_SM86 != 1
 #error "LF_FG2R_L2_SM86 must be 0 or 1"
